@@ -6,21 +6,32 @@ import restaurants from './data/restaurants.json' with {type:'json'};
 import dishes from './data/dishes.json' with {type:'json'};
 import {withD1,D1Conflict} from './d1.mjs';
 import {boundedBody,rateLimit} from './worker-security.mjs';
-import {Commerce} from './core.mjs';
+import {Commerce,supportedAllergenInputs} from './core.mjs';
 import {page,script,css} from './worker-ui.mjs';
 const headers={'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
-const reply=(body,status=200)=>Response.json(body,{status,headers});
+const reply=(body,status=200)=>Response.json(body,{status,headers:status===429?{...headers,'Retry-After':'60'}:headers});
 const bad=()=>reply({error:'AUTH'},401);
 const sql=(db,q,...a)=>db.prepare(q).bind(...a);
 const normalize=x=>typeof x==='string'&&x.length<=254&&/^[-+.a-z0-9]+@[-.a-z0-9]+\.[a-z]{2,}$/i.test(x.trim())?x.trim().toLowerCase():null;
-const publicPage=page.replace(/<label>Password[^<]*<input id="signup-password"[^>]*><\/label>/,'').replace(/<label>Password[^<]*<input id="login-password"[^>]*><\/label>/,'').replace('Create account</button>','Create account with passkey</button>').replace('Sign in</button>','Sign in with passkey</button>').replace('<label>Diet <select id="diet">','<label>Delivery address (simulation) <input id="address" maxlength="250" required></label><label>Diet <select id="diet">').replace('<h2>Welcome</h2>','<h2>Welcome</h2><p>Use a device passkey. Email is an account identifier, not verified. Use a supported browser and save your passkey.</p>');
-const publicScript=script.replace(/el\('signup'\)\.onsubmit=.*?\n/,"el('signup').onsubmit=e=>{e.preventDefault();run(async()=>{const payload={email:el('signup-email').value,profile:{city:el('city').value,address:el('address').value,diet:el('diet').value,allergens:el('allergens').value.split(',').map(s=>s.trim()).filter(Boolean),budget:Number(el('budget').value)}};await passkeyCeremony('register',payload)})};\n").replace(/el\('login'\)\.onsubmit=.*?\n/,"el('login').onsubmit=e=>{e.preventDefault();run(()=>passkeyCeremony('login',{email:el('login-email').value}))};\n")+`
+const publicPage=page.replaceAll('autocomplete="username"','autocomplete="off" placeholder="demo@example.test"').replace(/<label>Password[^<]*<input id="signup-password"[^>]*><\/label>/,'').replace(/<label>Password[^<]*<input id="login-password"[^>]*><\/label>/,'').replace('Create account</button>','Create account with passkey</button>').replace('Sign in</button>','Sign in with passkey</button>').replace('<label>Diet <select id="diet">','<label>Delivery address (simulation) <input id="address" maxlength="250" required autocomplete="off" placeholder="Demo Street, Bengaluru"></label><label>Diet <select id="diet">').replace('<h2>Welcome</h2>','<h2>Welcome</h2><p>Use a device passkey. Email is an account identifier, not verified. Use a supported browser and save your passkey.</p>');
+const publicScript=script.replace(/el\('signup'\)\.onsubmit=.*?\n/,"el('signup').onsubmit=e=>{e.preventDefault();run(async()=>{const payload={email:el('signup-email').value,profile:{city:el('city').value,address:el('address').value,diet:el('diet').value,allergens:signupAllergens(el('allergens').value),budget:Number(el('budget').value)}};await passkeyCeremony('register',payload)})};\n").replace(/el\('login'\)\.onsubmit=.*?\n/,"el('login').onsubmit=e=>{e.preventDefault();run(()=>passkeyCeremony('login',{email:el('login-email').value}))};\n")+`
+let authRetryAt=0;
+function signupAllergens(value){
+ const items=value.split(',').map(s=>s.trim()).filter(Boolean);
+ const allowed=new Set(${JSON.stringify(supportedAllergenInputs)});
+ if(items.some(x=>!allowed.has(x.toLowerCase().replace(/[ -]+/g,'_'))))throw Error('Unrecognized allergen. Use peanut, dairy, egg, gluten, shellfish, soy, tree_nut, or a supported alias. Check spelling; do not remove a needed restriction.');
+ return items;
+}
 async function passkeyCeremony(type,payload){
+ if(Date.now()<authRetryAt)throw Error('Please wait 60 seconds after the rate limit, then try once.');
+ try{
+
  if(!window.PublicKeyCredential?.parseCreationOptionsFromJSON||!window.PublicKeyCredential?.parseRequestOptionsFromJSON)throw Error('Use a current WebAuthn-capable browser.');
  const begin=await post('/api/passkey/'+type+'/start',payload);
  const credential=type==='register'?await navigator.credentials.create({publicKey:PublicKeyCredential.parseCreationOptionsFromJSON(begin.options)}):await navigator.credentials.get({publicKey:PublicKeyCredential.parseRequestOptionsFromJSON(begin.options)});
  if(!credential?.toJSON)throw Error('Passkey JSON serialization unavailable in this browser.');
  await openSession(await post('/api/passkey/'+type+'/finish',{challenge_id:begin.challenge_id,response:credential.toJSON()}));
+ }catch(e){if(e.message==='RATE_LIMIT'){authRetryAt=Date.now()+60000;throw Error('Too many sign-in or signup attempts. Please wait 60 seconds, then try once.')}throw e}
 }
 `;
 export default {async fetch(request,env){
@@ -42,7 +53,7 @@ export default {async fetch(request,env){
    let options,profile=null;
    if(kind==='register'){
     // Validate profile before challenge creation; ephemeral in-memory user is discarded.
-    const temp=new Commerce(restaurants,dishes),token=temp.createUser(b.profile),safe=temp.profile(token);
+    const temp=new Commerce(restaurants,dishes);let token;try{token=temp.createUser(b.profile)}catch{return reply({error:'INVALID_PROFILE'},400)}const safe=temp.profile(token);
     profile=JSON.stringify({city:safe.city,diet:safe.diet,allergens:safe.allergens,budget:safe.budget,address:safe.address,lat:safe.coordinates[0],lng:safe.coordinates[1]});
     options=await generateRegistrationOptions({rpName:'Twiggy Genie',rpID:configured.hostname,userName:email,userID:new TextEncoder().encode(randomUUID()),attestationType:'none',authenticatorSelection:{residentKey:'required',userVerification:'required'},supportedAlgorithmIDs:[-7],timeout:120000});
    }else{

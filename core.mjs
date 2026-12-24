@@ -13,6 +13,7 @@ const allergenAliases=new Map([
  ['egg',['egg']],['eggs',['egg']],['gluten',['gluten']],['shellfish',['shellfish']],
  ['soy',['soy']],['soya',['soy']]
 ]);
+export const supportedAllergenInputs=Object.freeze([...allergenAliases.keys()]);
 export function canonicalAllergens(values,code){
  if(!Array.isArray(values)||values.length>32)err(code);
  const out=new Set();

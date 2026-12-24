@@ -35,3 +35,11 @@ test('Synthetic authenticator supports exact HTTPS reviewer hostname',async()=>{
  const log=await (await p('/api/passkey/login/start',{email})).json();
  assert.equal((await p('/api/passkey/login/finish',{challenge_id:log.challenge_id,response:auth.assertion(log.options)})).status,200)
 });
+test('Signup validation rejects misspelled allergen without a challenge; limits still apply',async()=>{
+ const {DB,sql}=fixture();
+ const invalid={email:'typo@example.test',profile:{...profile,allergens:['diary']}};
+ const r=await post(DB,'/api/passkey/register/start',invalid);assert.equal(r.status,400);assert.equal((await r.json()).error,'INVALID_PROFILE');
+ assert.equal(sql.prepare('SELECT COUNT(*) n FROM passkey_challenge').get().n,0);
+ for(let i=0;i<7;i++)assert.equal((await post(DB,'/api/passkey/register/start',invalid)).status,400);
+ const blocked=await post(DB,'/api/passkey/register/start',invalid);assert.equal(blocked.status,429);assert.equal(blocked.headers.get('Retry-After'),'60');
+});
