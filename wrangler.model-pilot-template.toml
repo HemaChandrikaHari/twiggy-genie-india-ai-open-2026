@@ -1,0 +1,20 @@
+# REVIEW ONLY. No deployment permission. Fresh private config required.
+name = "twiggy-genie-model-pilot"
+main = "pilot-model-worker.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+[[d1_databases]]
+binding = "DB"
+database_name = "twiggy-genie"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+[ai]
+binding = "AI"
+[vars]
+AUTH_ORIGIN = "https://replace-with-exact-approved-origin.invalid"
+ENABLE_AI = "false"
+PILOT_AI_OPT_IN = "disabled"
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+AI_DAILY_CALLS = "40"
+# PILOT_KEY is encrypted secret only. Do not put key here.

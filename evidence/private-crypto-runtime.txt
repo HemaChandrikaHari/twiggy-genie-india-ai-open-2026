@@ -1,0 +1,2 @@
+{"passkey_registration_wall_ms":26.26246600000013,"passkey_login_wall_ms":30.26018000000022,"context":"Local workerd wall time, not hosted billable CPU"}
+PASS: gated actual local D1 passkey registration/login across restart, replay rejection, profile, eval bearer and 8 MCP tools, password route disabled

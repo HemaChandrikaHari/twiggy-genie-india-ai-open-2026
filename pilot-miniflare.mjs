@@ -1,0 +1,44 @@
+// Runs against workerd with local persistent D1 only. Never connects to a cloud account.
+import {build} from 'esbuild';
+import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const bundle=await build({entryPoints:['pilot-worker.mjs'],bundle:true,platform:'node',format:'esm',write:false,target:'es2022'});
+const dir=mkdtempSync(join(tmpdir(),'twiggy-workerd-'));
+const config={modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-01-01',compatibilityFlags:['nodejs_compat'],d1Databases:{DB:'twiggy-test'},resourcePersistencePath:dir,telemetry:{enabled:false},bindings:{ENABLE_AI:'false',PILOT_KEY:'synthetic_test_key_not_a_remote_secret_123456789'},host:'127.0.0.1'};
+const KEY='synthetic_test_key_not_a_remote_secret_123456789';
+let mf=new Miniflare(convertV4MiniflareOptions(config));
+const profile={city:'Bengaluru',diet:'veg',allergens:['peanut'],budget:500};
+const post=async(path,b={},token)=>{let r=await mf.dispatchFetch('http://localhost'+path,{method:'POST',headers:{'X-Pilot-Key':KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(b)});return {status:r.status,data:await r.json()}};
+try{
+ assert.equal((await mf.dispatchFetch('http://localhost/api/eval/token',{method:'POST',body:'{}'})).status,404);
+ const db=await mf.getD1Database('DB');
+ for(const name of ['0001_state.sql','0002_rate.sql','0003_owners.sql','0004_model_quota.sql'])await db.exec(readFileSync('migrations/'+name,'utf8').replace(/\n/g,' '));
+ const created=await Promise.all([post('/api/eval/token',profile),post('/api/eval/token',profile)]);assert.deepEqual(created.map(x=>x.status),[200,200]);const [a,b]=created.map(x=>x.data.token);assert.ok(a&&b);
+ const call=async(method,params={})=>{const r=await mf.dispatchFetch('http://localhost/mcp',{method:'POST',headers:{'X-Pilot-Key':KEY,Authorization:'Bearer '+a,'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});assert.equal(r.status,200);return r.json()};
+ assert.equal((await call('tools/list')).result.tools.length,8);
+ const d=(await call('tools/call',{name:'search_restaurants',arguments:{max_price:300}})).result.structuredContent.dishes[0];assert.ok(d);
+ const out=await post('/api/cart/add',{dish_id:d.id,quantity:Math.floor(300/d.price)+1},a);assert.match(out.data.error,/INTENT_BUDGET|BUDGET/);
+ const distinct=await Promise.all([post('/api/cart/add',{dish_id:d.id},a),post('/api/cart/add',{dish_id:d.id},b)]);assert.deepEqual(distinct.map(x=>x.status),[200,200]);
+ assert.equal((await post('/api/cart/add',{dish_id:d.id,quantity:0},b)).status,200);
+ assert.equal((await post('/api/cart',{},b)).data.items.length,0);
+ const p=(await post('/api/preview',{},a)).data;assert.ok(p.confirmation_id);
+ await mf.dispose();mf=new Miniflare(convertV4MiniflareOptions(config));
+ const results=await Promise.all([post('/api/place',{confirmation_id:p.confirmation_id},a),post('/api/place',{confirmation_id:p.confirmation_id},a)]);
+ assert.equal(results.filter(x=>x.status===200).length,1,JSON.stringify(results));
+ assert.notEqual((await post('/api/place',{confirmation_id:p.confirmation_id},a)).status,200);
+ const input={email:'a@example.test',password:'example-password-only',profile};const duplicate=await Promise.all([post('/api/signup',input),post('/api/signup',input)]);assert.deepEqual(duplicate.map(x=>x.status).sort(),[200,400],JSON.stringify(duplicate));
+ assert.equal((await post('/api/login',{email:'a@example.test',password:'example-password-only'})).status,200);
+ const t=(await post('/api/login',{email:'a@example.test',password:'example-password-only'})).data.token;
+ assert.equal((await mf.dispatchFetch('http://localhost/')).status,404);
+ assert.equal((await mf.dispatchFetch('http://localhost/',{headers:{'X-Pilot-Key':KEY}})).status,200);
+ const chosen=await post('/api/chat',{text:'spicy under 300'},t);assert.equal(chosen.data.state,'choose');assert.ok(chosen.data.trace.includes('search'));
+ const preview=await post('/api/chat',{text:'1'},t);assert.equal(preview.data.state,'confirm');
+ const placed=await post('/api/chat',{text:'yes'},t);assert.equal(placed.data.state,'ordered');
+ assert.ok((await post('/api/orders',{},t)).data.orders.length);
+ assert.equal((await post('/api/logout',{},t)).status,200);assert.equal((await post('/api/cart',{},t)).status,401);
+ console.log('Pilot gate + Workerd UI/API: served HTML, normal login, trace, chat preview/order, tracking list, logout passed');
+ console.log('Pilot gate + Workerd+D1: 8 tools, parallel distinct owners, isolated cart, budget guardrail, restart, one-winner confirmation, duplicate signup uniqueness, login passed');
+}finally{await mf.dispose();rmSync(dir,{recursive:true,force:true})}

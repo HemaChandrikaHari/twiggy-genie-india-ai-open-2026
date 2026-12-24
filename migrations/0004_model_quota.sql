@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS model_quota (
+ id INTEGER PRIMARY KEY CHECK(id=1),
+ utc_day INTEGER NOT NULL,
+ count INTEGER NOT NULL CHECK(count>=1)
+);

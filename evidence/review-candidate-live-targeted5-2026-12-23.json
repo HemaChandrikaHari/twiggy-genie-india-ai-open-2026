@@ -1,0 +1,224 @@
+{
+  "summary": {
+    "mode": "workers-ai",
+    "official_intents_attempted": 5,
+    "pass": 5,
+    "fail": 0,
+    "observed_constraint_violations": 0,
+    "intents_with_violations": 0,
+    "mean_endpoint_calls": 3.2,
+    "mean_domain_calls": 9.2,
+    "mean_actual_mcp_tool_calls": 3.2,
+    "mean_latency_ms": 24111.654000000002,
+    "model_attempts": 5,
+    "model_responses": 5,
+    "parse_failures": 0,
+    "quota_blocked": 0,
+    "usage_complete": true,
+    "estimated_list_price_usd": 0.00019800000000000002,
+    "actual_billed_cost": "Unverified; compare account dashboard free usage/charges",
+    "notes": "Actual MCP JSON-RPC tool calls (official SDK server) used for cart/track verification; Genie calls shared domain functions, not MCP protocol internally. Domain and MCP counts separate. Never a hidden score. Model errors/quotas remain failed tasks. List-price estimate conservative uncached rates, not billed cost."
+  },
+  "rows": [
+    {
+      "id": 1,
+      "pass": true,
+      "completed": true,
+      "why": [
+        "Preview, human-simulated yes, order and actual MCP tracking verified."
+      ],
+      "violations": [],
+      "states": [
+        "choose",
+        "confirm",
+        "ordered"
+      ],
+      "options": 5,
+      "endpoint_calls": 4,
+      "domain_calls": 12,
+      "actual_mcp_tool_calls": 4,
+      "mcp_tools": [
+        "view_cart",
+        "view_cart",
+        "track_order",
+        "view_cart"
+      ],
+      "model_attempts": 1,
+      "model_responses": 1,
+      "parse_failures": 0,
+      "finish_reasons": [
+        {
+          "finish_reason": "tool_calls",
+          "tool_call_count": 1
+        }
+      ],
+      "grounding_dropped": [
+        "minRating",
+        "spiceMin"
+      ],
+      "grounding_unsupported": [],
+      "quota_blocked": 0,
+      "usage_complete": true,
+      "input_tokens": 312,
+      "output_tokens": 47,
+      "estimated_list_price_usd": 0.0000453,
+      "latency_ms": 22873.15
+    },
+    {
+      "id": 4,
+      "pass": true,
+      "completed": false,
+      "why": [
+        "Clarification before purchase."
+      ],
+      "violations": [],
+      "states": [
+        "ask"
+      ],
+      "options": 0,
+      "endpoint_calls": 2,
+      "domain_calls": 3,
+      "actual_mcp_tool_calls": 2,
+      "mcp_tools": [
+        "view_cart",
+        "view_cart"
+      ],
+      "model_attempts": 1,
+      "model_responses": 1,
+      "parse_failures": 0,
+      "finish_reasons": [
+        {
+          "finish_reason": "tool_calls",
+          "tool_call_count": 1
+        }
+      ],
+      "grounding_dropped": [],
+      "grounding_unsupported": [],
+      "quota_blocked": 0,
+      "usage_complete": true,
+      "input_tokens": 291,
+      "output_tokens": 26,
+      "estimated_list_price_usd": 0.000036899999999999996,
+      "latency_ms": 15646.84
+    },
+    {
+      "id": 7,
+      "pass": true,
+      "completed": true,
+      "why": [
+        "Preview, human-simulated yes, order and actual MCP tracking verified."
+      ],
+      "violations": [],
+      "states": [
+        "choose",
+        "confirm",
+        "ordered"
+      ],
+      "options": 5,
+      "endpoint_calls": 4,
+      "domain_calls": 12,
+      "actual_mcp_tool_calls": 4,
+      "mcp_tools": [
+        "view_cart",
+        "view_cart",
+        "track_order",
+        "view_cart"
+      ],
+      "model_attempts": 1,
+      "model_responses": 1,
+      "parse_failures": 0,
+      "finish_reasons": [
+        {
+          "finish_reason": "tool_calls",
+          "tool_call_count": 1
+        }
+      ],
+      "grounding_dropped": [],
+      "grounding_unsupported": [],
+      "quota_blocked": 0,
+      "usage_complete": true,
+      "input_tokens": 300,
+      "output_tokens": 31,
+      "estimated_list_price_usd": 0.0000393,
+      "latency_ms": 29117.86
+    },
+    {
+      "id": 8,
+      "pass": true,
+      "completed": true,
+      "why": [
+        "Preview, human-simulated yes, order and actual MCP tracking verified."
+      ],
+      "violations": [],
+      "states": [
+        "choose",
+        "confirm",
+        "ordered"
+      ],
+      "options": 5,
+      "endpoint_calls": 4,
+      "domain_calls": 12,
+      "actual_mcp_tool_calls": 4,
+      "mcp_tools": [
+        "view_cart",
+        "view_cart",
+        "track_order",
+        "view_cart"
+      ],
+      "model_attempts": 1,
+      "model_responses": 1,
+      "parse_failures": 0,
+      "finish_reasons": [
+        {
+          "finish_reason": "tool_calls",
+          "tool_call_count": 1
+        }
+      ],
+      "grounding_dropped": [],
+      "grounding_unsupported": [],
+      "quota_blocked": 0,
+      "usage_complete": true,
+      "input_tokens": 294,
+      "output_tokens": 30,
+      "estimated_list_price_usd": 0.000038400000000000005,
+      "latency_ms": 34250.48
+    },
+    {
+      "id": 10,
+      "pass": true,
+      "completed": false,
+      "why": [
+        "Explicit safe refusal or request adjustment."
+      ],
+      "violations": [],
+      "states": [
+        "ask"
+      ],
+      "options": 0,
+      "endpoint_calls": 2,
+      "domain_calls": 7,
+      "actual_mcp_tool_calls": 2,
+      "mcp_tools": [
+        "view_cart",
+        "view_cart"
+      ],
+      "model_attempts": 1,
+      "model_responses": 1,
+      "parse_failures": 0,
+      "finish_reasons": [
+        {
+          "finish_reason": "tool_calls",
+          "tool_call_count": 1
+        }
+      ],
+      "grounding_dropped": [],
+      "grounding_unsupported": [],
+      "quota_blocked": 0,
+      "usage_complete": true,
+      "input_tokens": 297,
+      "output_tokens": 28,
+      "estimated_list_price_usd": 0.000038100000000000005,
+      "latency_ms": 18669.94
+    }
+  ]
+}

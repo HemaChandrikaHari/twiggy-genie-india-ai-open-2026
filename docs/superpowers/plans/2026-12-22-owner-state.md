@@ -1,0 +1,5 @@
+# Owner-scoped D1 persistence
+1. Red tests: concurrent independent guest inserts and independent cart mutations must both succeed; duplicate account creation admits one; lookup and revoke by bearer index; per-owner row inspection. Existing replay/expiry guards remain.
+2. Migration 0003 adds owner table with unique normalized account email, revision + commit nonce, bounded payload, expiry, and token-hash index with foreign key. Old prototype row remains untouched; no production migration/real data exists in this task.
+3. Load by identity (signup/guest new, login account email, bearer hashed token). Reconstruct Commerce only for one owner. CAS update old revision and condition token-index replacements on new nonce within atomic D1 batch; no stale commit is acknowledged. Cleanup expired guest rows/index entries with bounded query; explicit logout deletes index atomically.
+4. Run SQLite SQL regressions and actual workerd+D1 restart, parallel owners/replay and duplicate account cases. Document capacity/free-tier/production gaps. No deploy.

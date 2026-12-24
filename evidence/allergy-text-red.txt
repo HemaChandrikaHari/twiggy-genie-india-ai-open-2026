@@ -1,0 +1,82 @@
+✖ local coordinated allergy exclusions apply to all named items (36.744738ms)
+✖ local unsupported second allergy never becomes an unrestricted recommendation (35.691554ms)
+✖ provider coordinated allergy exclusions apply to all named items (387.04544ms)
+✖ provider unsupported second allergy never becomes an unrestricted recommendation (17.041326ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1117.977266
+
+✖ failing tests:
+
+test at allergy-text.test.mjs:7:2
+✖ local coordinated allergy exclusions apply to all named items (36.744738ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(r.options.every(d=>!d.allergens.some(a=>['peanut','dairy'].includes(a))))
+  
+      at TestContext.<anonymous> (./allergy-text.test.mjs:10:69)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at allergy-text.test.mjs:14:2
+✖ local unsupported second allergy never becomes an unrestricted recommendation (35.691554ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'choose' !== 'ask'
+  
+      at TestContext.<anonymous> (./allergy-text.test.mjs:15:123)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choose',
+    expected: 'ask',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at allergy-text.test.mjs:7:2
+✖ provider coordinated allergy exclusions apply to all named items (387.04544ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(r.options.every(d=>!d.allergens.some(a=>['peanut','dairy'].includes(a))))
+  
+      at TestContext.<anonymous> (./allergy-text.test.mjs:10:69)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at allergy-text.test.mjs:14:2
+✖ provider unsupported second allergy never becomes an unrestricted recommendation (17.041326ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'choose' !== 'ask'
+  
+      at TestContext.<anonymous> (./allergy-text.test.mjs:15:123)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choose',
+    expected: 'ask',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

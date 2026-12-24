@@ -1,0 +1,14 @@
+node_modules
+.wrangler/
+.env*
+*.private.toml
+*-private.mjs
+*.pem
+*.key
+secrets.json
+private-state.json
+*.sqlite*
+*.png
+!docs/*.png
+
+*-private.toml

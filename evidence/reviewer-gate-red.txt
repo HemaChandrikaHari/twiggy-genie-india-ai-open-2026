@@ -1,0 +1,47 @@
+✔ default, wrong host, or invalid model configuration stays closed (9.054523ms)
+✖ explicit reviewer mode serves signup HTML without pilot header and discloses simulation (2.679845ms)
+✖ wrong origin header is rejected before accessing any downstream service (1.678558ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.299491
+
+✖ failing tests:
+
+test at reviewer-gate.test.mjs:9:1
+✖ explicit reviewer mode serves signup HTML without pilot header and discloses simulation (2.679845ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (./reviewer-gate.test.mjs:10:62)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at reviewer-gate.test.mjs:12:1
+✖ wrong origin header is rejected before accessing any downstream service (1.678558ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 403
+  
+      at TestContext.<anonymous> (./reviewer-gate.test.mjs:13:138)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

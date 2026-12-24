@@ -1,0 +1,12 @@
+✔ local coordinated allergy exclusions apply to all named items (25.21307ms)
+✔ local unsupported second allergy never becomes an unrestricted recommendation (3.947665ms)
+✔ provider coordinated allergy exclusions apply to all named items (16.104784ms)
+✔ provider unsupported second allergy never becomes an unrestricted recommendation (0.539064ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 476.084557

@@ -1,0 +1,67 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+✔ catalog counts and exact ids (6.501978ms)
+✔ authenticated users are fresh and isolated (43.578819ms)
+✔ search respects location, vegan profile diet, allergen, total cost, ETA and open flag (24.028528ms)
+✔ reject allergens, meat, closed restaurant and over-budget additions (10.735901ms)
+✔ Jain and eggetarian dietary constraints (19.322235ms)
+✔ unknown or cross-user confirmation cannot place; confirmation is one-use (8.308244ms)
+✔ cart mutation invalidates confirmation (4.263266ms)
+✔ confirmation expires (0.854286ms)
+✔ high total requires second confirmation, not a budget override (3.118738ms)
+✔ order lifecycle, cancellation and ownership (7.562948ms)
+✔ restaurant free text never returned to model-facing search or menu (54.173232ms)
+✔ Gemma sends documented reason-off configuration and exact single function, sanitized telemetry (7.012724ms)
+✔ Gemma parse errors have sanitized reason/count and cannot masquerade as clarification (12.971186ms)
+✔ Legitimate model clarification is distinct from failed response; no implicit order (1.633983ms)
+✔ Unavailable named restaurant and impossible quantity produce explicit safe refusals, never invented dishes (5.804867ms)
+✔ local conversational baseline asks, previews, handles edits, and never auto-places (55.517286ms)
+✔ Grounded model search rejects inferred invented name/cuisine/rating/ETA and preserves Jain diet (25.305585ms)
+✔ Grounded search preserves explicit dairy exclusion and budget under hallucinated model constraints (29.238284ms)
+✔ Explicit catalog dish and quantity constrain actual plan regardless of model hallucination (15.340112ms)
+✔ Explicit nonexistent restaurant and named unavailable dish remain safe refusal, never silently widened (47.392094ms)
+✔ Grounding distinguishes explicit delivery minutes from money and never drops explicit ETA (2.646815ms)
+✔ actual HTTP entry point issues scoped eval token and protects cart (893.321076ms)
+✔ baseline blocks existing cart over request cap; direct REST and MCP cannot bypass (819.703453ms)
+✔ provider blocks existing cart over request cap; direct REST and MCP cannot bypass (182.798095ms)
+✔ direct active intent rejects quantity edits and incompatible old line; removing items stays possible (18.674213ms)
+✔ MCP search budget cap applies to total, not just each dish (353.806274ms)
+✔ baseline quantity edit cannot raise aggregate cart above confirmed intent cap (94.026149ms)
+✔ provider quantity edit cannot raise aggregate cart above confirmed intent cap (59.317081ms)
+✔ explicit profile constraints, name and total-price language are respected or clarified (177.4022ms)
+✔ actual SDK client enumerates eight tools and orders only with owner confirmation (1235.375689ms)
+✔ Model opt-in is fail closed before route access; disabled by default (18.876861ms)
+✔ Documented provider records attempt and actual returned usage; never accepts ordering tool (6.721259ms)
+✔ Gated model mock uses one call, persistent daily reservation, explicit preview/yes and no model order tool (164.90816ms)
+✔ Passkey mode disables legacy password routes and requires explicit RP origin (16.150196ms)
+✔ Passkey registration options single-use challenge; invalid response rejected and replay denied (27.069229ms)
+✔ Real library verifies synthetic ECDSA WebAuthn registration and assertion, rejects tamper/origin/replay (221.515389ms)
+✔ signup/login and cart/order ownership survive server restart without storing plaintext password or bearer token (949.390034ms)
+✔ Pilot denies every tested route before any DB access if secret absent or wrong (18.497473ms)
+✔ Pilot allows correct secret to public HTML only via explicit header, never URL query (8.682252ms)
+✔ mock planner is read-only, strictly validates output, profile gates search, human yes alone places (253.637548ms)
+✔ Workers AI mock contract chooses exactly one allowlisted function and reserves quota before call (3.765856ms)
+✔ Genie web UI and chat share authenticated commerce cart over HTTP (181.288154ms)
+✔ D1-shaped SQL CAS: isolation, persisted auth, order replay and simultaneous confirmations (887.777847ms)
+✔ Fetch MCP transport shares persisted intent constraints; chat state survives reopen (248.490436ms)
+✔ Worker serves normal signup/login UI with restrictive security headers (7.578772ms)
+✔ Worker chat trace reports real domain calls, order list stays private, logout revokes token (331.587645ms)
+✔ Worker rate-limits invalid login attempts, does not expose internals, keeps eval contract (23.11499ms)
+✔ Expired evaluator sessions and their dialogue are reclaimed, registered accounts remain (616.787879ms)
+✔ Worker rejects oversized streamed MCP body and hides database error details (92.706571ms)
+✔ Parallel distinct owners can create accounts and update carts without global CAS conflicts (125.282255ms)
+✔ Concurrent duplicate signup has exactly one owner and token index; owner rows contain only one profile (307.082142ms)
+✔ Repeated source-throttled login attempts do not consume global login quota (22.819861ms)
+✔ Worker password records use explicit OWASP-strength KDF metadata, never plaintext (1350.541794ms)
+✔ Mock Workers AI binding respects persisted per-day reservation; no calls after quota (18.878247ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8432.300284

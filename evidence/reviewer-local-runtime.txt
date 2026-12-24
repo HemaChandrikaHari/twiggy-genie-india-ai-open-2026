@@ -1,0 +1,2 @@
+{"passkey_registration_wall_ms":49.25712500000009,"passkey_login_wall_ms":59.75201599999946,"context":"Local workerd wall time, not hosted billable CPU"}
+PASS: local reviewer-facing candidate (no production deployment) actual D1 passkey registration/login across restart, replay rejection, profile, eval bearer and 8 MCP tools, password route disabled

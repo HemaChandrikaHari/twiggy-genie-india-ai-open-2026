@@ -1,0 +1,79 @@
+✖ Common allergy aliases are canonicalized before recommendations or direct additions (13.21508ms)
+✖ Unknown allergy metadata must be rejected, never silently ignored (0.535477ms)
+✖ Intent and direct search use the same canonical allergen protection (30.589293ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 342.516691
+
+✖ failing tests:
+
+test at allergens.test.mjs:6:1
+✖ Common allergy aliases are canonicalized before recommendations or direct additions (13.21508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Set(3) {
+  +   'milk',
+  +   'peanuts',
+  +   'tree nuts'
+  -   'dairy',
+  -   'peanut',
+  -   'tree_nut'
+    }
+  
+      at TestContext.<anonymous> (./allergens.test.mjs:8:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Set(3) { 'peanuts', 'tree nuts', 'milk' },
+    expected: Set(3) { 'peanut', 'tree_nut', 'dairy' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at allergens.test.mjs:13:1
+✖ Unknown allergy metadata must be rejected, never silently ignored (0.535477ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (./allergens.test.mjs:14:23)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /INVALID_PROFILE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at allergens.test.mjs:18:1
+✖ Intent and direct search use the same canonical allergen protection (30.589293ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(app.search(t,{excludeAllergens:['peanuts']}).every(d=>!d.allergens.includes('peanut')))
+  
+      at TestContext.<anonymous> (./allergens.test.mjs:21:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

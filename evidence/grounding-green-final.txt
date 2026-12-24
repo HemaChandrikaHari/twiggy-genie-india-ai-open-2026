@@ -1,0 +1,13 @@
+✔ Grounded model search rejects inferred invented name/cuisine/rating/ETA and preserves Jain diet (36.670201ms)
+✔ Grounded search preserves explicit dairy exclusion and budget under hallucinated model constraints (19.531897ms)
+✔ Explicit catalog dish and quantity constrain actual plan regardless of model hallucination (9.451721ms)
+✔ Explicit nonexistent restaurant and named unavailable dish remain safe refusal, never silently widened (16.08825ms)
+✔ Grounding distinguishes explicit delivery minutes from money and never drops explicit ETA (5.526997ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 594.461848

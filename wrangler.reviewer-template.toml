@@ -1,0 +1,19 @@
+# Local review template only. No external deployment or approval implied.
+name = "twiggy-genie-reviewer"
+main = "reviewer-worker.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+[[d1_databases]]
+binding = "DB"
+database_name = "twiggy-genie"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+[ai]
+binding = "AI"
+[vars]
+AUTH_ORIGIN = "https://replace-with-exact-approved-origin.invalid"
+PUBLIC_DEMO_ENABLED = "disabled"
+ENABLE_AI = "false"
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+AI_DAILY_CALLS = "30"

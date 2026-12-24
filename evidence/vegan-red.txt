@@ -1,0 +1,52 @@
+✔ Vague preferences trigger a clarifying question even if an AI proposes an unrequested cuisine (42.156104ms)
+✔ Grounded search still returns choices when user specifies a budget or dietary meal preference (37.020808ms)
+✖ Unsupported vegan requirement is clarified rather than treated as ordinary vegetarian (11.818203ms)
+✖ Local deterministic route refuses unsupported vegan requirements too (20.665674ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 513.986981
+
+✖ failing tests:
+
+test at clarification.test.mjs:21:1
+✖ Unsupported vegan requirement is clarified rather than treated as ordinary vegetarian (11.818203ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'choose' !== 'ask'
+  
+      at TestContext.<anonymous> (./clarification.test.mjs:23:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choose',
+    expected: 'ask',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at clarification.test.mjs:27:1
+✖ Local deterministic route refuses unsupported vegan requirements too (20.665674ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'choose' !== 'ask'
+  
+      at TestContext.<anonymous> (./clarification.test.mjs:29:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choose',
+    expected: 'ask',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

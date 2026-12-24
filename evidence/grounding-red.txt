@@ -1,0 +1,82 @@
+✖ Grounded model search rejects inferred invented name/cuisine/rating/ETA and preserves Jain diet (25.75894ms)
+✖ Grounded search preserves explicit dairy exclusion and budget under hallucinated model constraints (8.856316ms)
+✖ Explicit catalog dish and quantity constrain actual plan regardless of model hallucination (6.256104ms)
+✖ Explicit nonexistent restaurant and named unavailable dish remain safe refusal, never silently widened (7.587115ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 831.225276
+
+✖ failing tests:
+
+test at grounding.test.mjs:6:1
+✖ Grounded model search rejects inferred invented name/cuisine/rating/ETA and preserves Jain diet (25.75894ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ask' !== 'choose'
+  
+      at TestContext.<anonymous> (./grounding.test.mjs:9:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ask',
+    expected: 'choose',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at grounding.test.mjs:13:1
+✖ Grounded search preserves explicit dairy exclusion and budget under hallucinated model constraints (8.856316ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ask' !== 'choose'
+  
+      at TestContext.<anonymous> (./grounding.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ask',
+    expected: 'choose',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at grounding.test.mjs:19:1
+✖ Explicit catalog dish and quantity constrain actual plan regardless of model hallucination (6.256104ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ask' !== 'choose'
+  
+      at TestContext.<anonymous> (./grounding.test.mjs:22:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ask',
+    expected: 'choose',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at grounding.test.mjs:25:1
+✖ Explicit nonexistent restaurant and named unavailable dish remain safe refusal, never silently widened (7.587115ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'choose' !== 'ask'
+  
+      at TestContext.<anonymous> (./grounding.test.mjs:28:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choose',
+    expected: 'ask',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

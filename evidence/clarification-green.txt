@@ -1,0 +1,10 @@
+✔ Vague preferences trigger a clarifying question even if an AI proposes an unrequested cuisine (31.732278ms)
+✔ Grounded search still returns choices when user specifies a budget or dietary meal preference (26.157937ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 426.417379

@@ -1,0 +1,14 @@
+name = "twiggy-genie-passkey-pilot"
+main = "pilot-passkey-worker.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+[[d1_databases]]
+binding = "DB"
+database_name = "twiggy-genie"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+[vars]
+ENABLE_AI = "false"
+AUTH_ORIGIN = "https://replace-with-exact-approved-origin.invalid"
+# PILOT_KEY secret required; placeholder origin must be replaced only by root after review.

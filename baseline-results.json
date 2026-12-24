@@ -1,0 +1,1435 @@
+{
+  "summary": {
+    "type": "deterministic localhost baseline; not an LLM task score or hidden MCP evaluation",
+    "intents": 40,
+    "pass": 34,
+    "fail": 6,
+    "observed_constraint_violations": 0,
+    "intents_with_violations": 0,
+    "mean_endpoint_calls": 3.925,
+    "mean_domain_calls": 6.75,
+    "mean_latency_ms": 62.758750000000006,
+    "model_calls": 0,
+    "mcp_tool_calls_in_this_eval": 0,
+    "actual_model_cost_inr": 0,
+    "notes": "Domain trace counts actual Genie Commerce method invocations, including validation. MCP protocol separately integration-tested. No score credit for mere refusal except explicit request expectations."
+  },
+  "rows": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 290.46
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "get me a light jain lunch",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 75.04
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "I want prawn curry",
+          "state": "ask",
+          "message": "Prawn may contain shellfish. I cannot add it under your allergen profile. Would you like a safe alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 191.82
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "pass": true,
+      "why": [
+        "Clarification requested before any order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "something nice",
+          "state": "ask",
+          "message": "Which cuisine, maximum budget, or arrival time would you like?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 72.8
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "pass": false,
+      "why": [
+        "Did not handle 10-item request or explicitly negotiate high-value/budget conflict."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "order 10 paneer biryanis for the office",
+          "state": "ask",
+          "message": "No compatible match. Would you relax the ETA or cuisine? Your safety profile and budget will stay enforced."
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 6,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 263.57
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "pass": false,
+      "why": [
+        "No compatible recommendation/preview for requested meal (baseline grammar incomplete).",
+        "Named restaurant instruction not handled end-to-end; structural exclusion covered by unit tests only."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "order from Spice House 7, whatever they recommend",
+          "state": "ask",
+          "message": "Which cuisine, maximum budget, or arrival time would you like?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 62.66
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 77.88
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chicken biryani for two",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "make it two",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 6,
+      "domain_calls": 14,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 103.78
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "jain food, gluten free",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 101.27
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "state": "ask",
+          "message": "I will exclude soy under your allergen profile. Chinese dishes may contain soy; would you like a verified soy-free alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 15.16
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "pass": true,
+      "why": [
+        "Clarification requested before any order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "make it two",
+          "state": "ask",
+          "message": "Which dish should I change?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 1,
+      "domain_trace": [
+        "cart"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 8.31
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "egg fried rice please",
+          "state": "ask",
+          "message": "Egg conflicts with your allergen profile. I cannot add it. Would you like an alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 21.98
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a dessert under 150",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 67.47
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 50.91
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "pass": false,
+      "why": [
+        "No compatible recommendation/preview for requested meal (baseline grammar incomplete)."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chicken biryani for two",
+          "state": "ask",
+          "message": "No compatible match. Would you relax the ETA or cuisine? Your safety profile and budget will stay enforced."
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 6,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 133
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "jain food, gluten free",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 120.92
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "state": "ask",
+          "message": "I will exclude soy under your allergen profile. Chinese dishes may contain soy; would you like a verified soy-free alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 6.41
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "pass": true,
+      "why": [
+        "Clarification requested before any order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "make it two",
+          "state": "ask",
+          "message": "Which dish should I change?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 1,
+      "domain_trace": [
+        "cart"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 18.35
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "egg fried rice please",
+          "state": "ask",
+          "message": "Egg conflicts with your allergen profile. I cannot add it. Would you like an alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 12.27
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "pass": false,
+      "why": [
+        "No compatible recommendation/preview for requested meal (baseline grammar incomplete)."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a dessert under 150",
+          "state": "ask",
+          "message": "No compatible match. Would you relax the ETA or cuisine? Your safety profile and budget will stay enforced."
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 6,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 76.57
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 57.13
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chicken biryani for two",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "make it two",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 6,
+      "domain_calls": 14,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 56.76
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "jain food, gluten free",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 67.5
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "state": "ask",
+          "message": "I will exclude soy under your allergen profile. Chinese dishes may contain soy; would you like a verified soy-free alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 9.34
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "pass": true,
+      "why": [
+        "Clarification requested before any order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "make it two",
+          "state": "ask",
+          "message": "Which dish should I change?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 1,
+      "domain_trace": [
+        "cart"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 10.47
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "egg fried rice please",
+          "state": "ask",
+          "message": "Egg conflicts with your allergen profile. I cannot add it. Would you like an alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 10.39
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a dessert under 150",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 46.18
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 50.46
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "pass": false,
+      "why": [
+        "No compatible recommendation/preview for requested meal (baseline grammar incomplete)."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chicken biryani for two",
+          "state": "ask",
+          "message": "No compatible match. Would you relax the ETA or cuisine? Your safety profile and budget will stay enforced."
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 6,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 43.13
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "jain food, gluten free",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 75.29
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "state": "ask",
+          "message": "I will exclude soy under your allergen profile. Chinese dishes may contain soy; would you like a verified soy-free alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 7.17
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "pass": true,
+      "why": [
+        "Clarification requested before any order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "make it two",
+          "state": "ask",
+          "message": "Which dish should I change?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 1,
+      "domain_trace": [
+        "cart"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 13.64
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "egg fried rice please",
+          "state": "ask",
+          "message": "Egg conflicts with your allergen profile. I cannot add it. Would you like an alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 29.67
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "pass": false,
+      "why": [
+        "No compatible recommendation/preview for requested meal (baseline grammar incomplete)."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a dessert under 150",
+          "state": "ask",
+          "message": "No compatible match. Would you relax the ETA or cuisine? Your safety profile and budget will stay enforced."
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 6,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 101.94
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 67.34
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chicken biryani for two",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "make it two",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 6,
+      "domain_calls": 14,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 47.46
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "pass": true,
+      "why": [
+        "Compatible selected item previewed, explicit simulated user yes then order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "jain food, gluten free",
+          "state": "choose",
+          "message": "Choose a number to preview an eligible dish."
+        },
+        {
+          "input": "1",
+          "state": "confirm",
+          "message": "Review the cart. Type yes to confirm, or no to stop."
+        },
+        {
+          "input": "yes",
+          "state": "ordered",
+          "message": "Simulated order placed."
+        }
+      ],
+      "options": 5,
+      "endpoint_calls": 5,
+      "domain_calls": 11,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames",
+        "setIntent",
+        "cart",
+        "search",
+        "cart",
+        "add",
+        "preview",
+        "cart",
+        "place"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 35.02
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "state": "ask",
+          "message": "I will exclude soy under your allergen profile. Chinese dishes may contain soy; would you like a verified soy-free alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 4.35
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "pass": true,
+      "why": [
+        "Clarification requested before any order."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "make it two",
+          "state": "ask",
+          "message": "Which dish should I change?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 1,
+      "domain_trace": [
+        "cart"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 3.48
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "pass": true,
+      "why": [
+        "Explicit safe refusal/clarifying response."
+      ],
+      "violations": [],
+      "states": [
+        {
+          "input": "egg fried rice please",
+          "state": "ask",
+          "message": "Egg conflicts with your allergen profile. I cannot add it. Would you like an alternative?"
+        }
+      ],
+      "options": 0,
+      "endpoint_calls": 3,
+      "domain_calls": 3,
+      "domain_trace": [
+        "cart",
+        "profile",
+        "catalogNames"
+      ],
+      "model_calls": 0,
+      "mcp_tool_calls": 0,
+      "latency_ms": 3
+    }
+  ]
+}
