@@ -8,7 +8,7 @@
 
 ## Gates
 - [x] Actual December 24 build-window source snapshot recovered, hash verified; prior local-only Git history unavailable, transparently disclosed in BUILD_PROVENANCE.md.
-- [x] Production dependency audit (0 reported issues) and 73 local regression tests, including exact HTTPS synthetic passkey fixture.
+- [x] Production dependency audit (0 reported issues) and 77 local regression tests, including exact HTTPS synthetic passkey fixture.
 - [x] Actual local D1 and signed synthetic passkey verification, 8 tools.
 - [ ] Verify normal browser/device passkey sign-up, relogin and UI flow.
 - [x] Dec 24 full 25-intent live benchmark of audited runtime (20/25, 0 observed violations; exact source revision and failures in RELEASE_STATUS.md).

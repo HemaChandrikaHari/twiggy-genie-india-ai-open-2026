@@ -22,3 +22,9 @@ test('Intent and direct search use the same canonical allergen protection',()=>{
  app.setIntent(t,{excludeAllergens:['peanuts']});
  assert.throws(()=>app.add(t,unsafe.id,1),/INTENT_ALLERGEN/);
 });
+
+test('Bounded spelling shortcuts preserve dairy and peanut exclusions; unknown terms fail closed',()=>{
+ const app=f(),t=app.createUser({...p,allergens:['diary','Diari','peanutt']});assert.deepEqual(new Set(app.profile(t).allergens),new Set(['dairy','peanut']));
+ assert.ok(app.search(t).every(d=>!d.allergens.some(a=>['dairy','peanut'].includes(a))));
+ assert.throws(()=>app.createUser({...p,allergens:['dai']}),/INVALID_PROFILE/);
+});

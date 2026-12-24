@@ -7,7 +7,7 @@ async function fixture(){
  const html=await (await app.fetch(new Request(origin),env)).text();
  const script=await (await app.fetch(new Request(origin+'/app.js'),env)).text();
  const ids=new Map(),el=id=>{if(!ids.has(id))ids.set(id,{value:'',textContent:'',hidden:false,replaceChildren(){}});return ids.get(id)};
- for(const [id,value] of Object.entries({'signup-email':'demo@example.test',city:'Bengaluru',address:'Demo street',diet:'veg',budget:'500',allergens:'Peanut,diary'}))el(id).value=value;
+ for(const [id,value] of Object.entries({'signup-email':'demo@example.test',city:'Bengaluru',address:'Demo street',diet:'veg',budget:'500',allergens:'Peanut,sesamee'}))el(id).value=value;
  let requests=[];
  const context={document:{getElementById:el,querySelectorAll:()=>[]},sessionStorage:{getItem(){return null}},window:{PublicKeyCredential:{parseCreationOptionsFromJSON(){},parseRequestOptionsFromJSON(){}}},fetch:async(path,init)=>{requests.push({path,body:JSON.parse(init.body)});return new Response(JSON.stringify({error:'RATE_LIMIT'}),{status:429,headers:{'Content-Type':'application/json','Retry-After':'60'}})}};
  vm.runInNewContext(script,context);
@@ -26,4 +26,10 @@ test('Rate limit explains cooldown and does not send repeat signup requests',asy
 });
 test('Reviewer input uses fictional examples instead of saved personal autofill',async()=>{
  const f=await fixture();assert.match(f.html,/id="signup-email"[^>]*autocomplete="off"[^>]*placeholder="demo@example.test"/);assert.match(f.html,/id="address"[^>]*autocomplete="off"[^>]*placeholder="Demo Street, Bengaluru"/);
+});
+
+test('A known dairy typo is normalized visibly and a real-format Gmail identifier is preserved',async()=>{
+ const f=await fixture();f.el('signup-email').value='reviewer.example+test@gmail.com';f.el('allergens').value='Peanut,diary';await f.submit();
+ assert.equal(f.requests.length,1);assert.equal(f.requests[0].body.email,'reviewer.example+test@gmail.com');
+ assert.deepEqual(f.requests[0].body.profile.allergens,['peanut','dairy']);assert.equal(f.el('allergens').value,'peanut, dairy');
 });

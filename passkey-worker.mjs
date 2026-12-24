@@ -6,21 +6,26 @@ import restaurants from './data/restaurants.json' with {type:'json'};
 import dishes from './data/dishes.json' with {type:'json'};
 import {withD1,D1Conflict} from './d1.mjs';
 import {boundedBody,rateLimit} from './worker-security.mjs';
-import {Commerce,supportedAllergenInputs} from './core.mjs';
+import {Commerce,supportedAllergenMappings} from './core.mjs';
 import {page,script,css} from './worker-ui.mjs';
 const headers={'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const reply=(body,status=200)=>Response.json(body,{status,headers:status===429?{...headers,'Retry-After':'60'}:headers});
 const bad=()=>reply({error:'AUTH'},401);
 const sql=(db,q,...a)=>db.prepare(q).bind(...a);
 const normalize=x=>typeof x==='string'&&x.length<=254&&/^[-+.a-z0-9]+@[-.a-z0-9]+\.[a-z]{2,}$/i.test(x.trim())?x.trim().toLowerCase():null;
-const publicPage=page.replaceAll('autocomplete="username"','autocomplete="off" placeholder="demo@example.test"').replace(/<label>Password[^<]*<input id="signup-password"[^>]*><\/label>/,'').replace(/<label>Password[^<]*<input id="login-password"[^>]*><\/label>/,'').replace('Create account</button>','Create account with passkey</button>').replace('Sign in</button>','Sign in with passkey</button>').replace('<label>Diet <select id="diet">','<label>Delivery address (simulation) <input id="address" maxlength="250" required autocomplete="off" placeholder="Demo Street, Bengaluru"></label><label>Diet <select id="diet">').replace('<h2>Welcome</h2>','<h2>Welcome</h2><p>Use a device passkey. Email is an account identifier, not verified. Use a supported browser and save your passkey.</p>');
+const publicPage=page.replaceAll('autocomplete="username"','autocomplete="off" placeholder="demo@example.test"').replace(/<label>Password[^<]*<input id="signup-password"[^>]*><\/label>/,'').replace(/<label>Password[^<]*<input id="login-password"[^>]*><\/label>/,'').replace('Create account</button>','Create account with passkey</button>').replace('Sign in</button>','Sign in with passkey</button>').replace('<label>Diet <select id="diet">','<label>Delivery address (simulation) <input id="address" maxlength="250" required autocomplete="off" placeholder="Demo Street, Bengaluru"></label><label>Diet <select id="diet">').replace('<h2>Welcome</h2>','<h2>Welcome</h2><p>Use any valid email (including Gmail) and a device passkey. Email ownership is not verified. Use a supported browser and save your passkey.</p>').replace('placeholder="peanut, dairy"></label>','placeholder="peanut, dairy"></label><small id="allergy-feedback" role="status"></small>');
 const publicScript=script.replace(/el\('signup'\)\.onsubmit=.*?\n/,"el('signup').onsubmit=e=>{e.preventDefault();run(async()=>{const payload={email:el('signup-email').value,profile:{city:el('city').value,address:el('address').value,diet:el('diet').value,allergens:signupAllergens(el('allergens').value),budget:Number(el('budget').value)}};await passkeyCeremony('register',payload)})};\n").replace(/el\('login'\)\.onsubmit=.*?\n/,"el('login').onsubmit=e=>{e.preventDefault();run(()=>passkeyCeremony('login',{email:el('login-email').value}))};\n")+`
 let authRetryAt=0;
 function signupAllergens(value){
  const items=value.split(',').map(s=>s.trim()).filter(Boolean);
- const allowed=new Set(${JSON.stringify(supportedAllergenInputs)});
- if(items.some(x=>!allowed.has(x.toLowerCase().replace(/[ -]+/g,'_'))))throw Error('Unrecognized allergen. Use peanut, dairy, egg, gluten, shellfish, soy, tree_nut, or a supported alias. Check spelling; do not remove a needed restriction.');
- return items;
+ const allowed=new Map(${JSON.stringify(supportedAllergenMappings)});
+ const keys=items.map(x=>x.toLowerCase().replace(/[ -]+/g,'_'));
+ el('allergy-feedback').textContent='';
+ if(keys.some(x=>!allowed.has(x)))throw Error('Unrecognized allergen. Use peanut, dairy, egg, gluten, shellfish, soy, tree_nut, or a supported alias. Check spelling; do not remove a needed restriction.');
+ const corrected=[...new Set(keys.flatMap(x=>allowed.get(x)))];
+ el('allergens').value=corrected.join(', ');
+ if(corrected.join(',')!==items.join(','))el('allergy-feedback').textContent='Normalized allergy exclusions: '+corrected.join(', ')+'. Check that these match your intended restrictions.';
+ return corrected;
 }
 async function passkeyCeremony(type,payload){
  if(Date.now()<authRetryAt)throw Error('Please wait 60 seconds after the rate limit, then try once.');

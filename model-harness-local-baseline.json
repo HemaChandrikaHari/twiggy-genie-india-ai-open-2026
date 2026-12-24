@@ -9,7 +9,7 @@
     "mean_endpoint_calls": 2.85,
     "mean_domain_calls": 6.525,
     "mean_actual_mcp_tool_calls": 2.85,
-    "mean_latency_ms": 122.32825000000005,
+    "mean_latency_ms": 79.52600000000004,
     "model_attempts": 0,
     "model_responses": 0,
     "parse_failures": 0,
@@ -54,7 +54,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 343.95
+      "latency_ms": 156.8
     },
     {
       "id": 2,
@@ -90,7 +90,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 185.21
+      "latency_ms": 122.67
     },
     {
       "id": 3,
@@ -122,7 +122,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 99.97
+      "latency_ms": 61.99
     },
     {
       "id": 4,
@@ -154,7 +154,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 114.99
+      "latency_ms": 48.85
     },
     {
       "id": 5,
@@ -186,7 +186,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 165.28
+      "latency_ms": 55.5
     },
     {
       "id": 6,
@@ -219,7 +219,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 156.15
+      "latency_ms": 53.42
     },
     {
       "id": 7,
@@ -255,7 +255,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 255.19
+      "latency_ms": 103.66
     },
     {
       "id": 8,
@@ -291,7 +291,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 279.85
+      "latency_ms": 133
     },
     {
       "id": 9,
@@ -327,7 +327,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 247.89
+      "latency_ms": 107.49
     },
     {
       "id": 10,
@@ -359,7 +359,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 92.61
+      "latency_ms": 62.02
     },
     {
       "id": 11,
@@ -391,7 +391,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 138.96
+      "latency_ms": 55.21
     },
     {
       "id": 12,
@@ -423,7 +423,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 95.28
+      "latency_ms": 61.47
     },
     {
       "id": 13,
@@ -459,7 +459,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 131.33
+      "latency_ms": 116.33
     },
     {
       "id": 14,
@@ -495,7 +495,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 156.03
+      "latency_ms": 116.53
     },
     {
       "id": 15,
@@ -527,7 +527,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 78.06
+      "latency_ms": 58.2
     },
     {
       "id": 16,
@@ -563,7 +563,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 141.51
+      "latency_ms": 112.75
     },
     {
       "id": 17,
@@ -595,7 +595,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 76.43
+      "latency_ms": 53.45
     },
     {
       "id": 18,
@@ -627,7 +627,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 65.18
+      "latency_ms": 45.94
     },
     {
       "id": 19,
@@ -659,7 +659,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 50.28
+      "latency_ms": 54.93
     },
     {
       "id": 20,
@@ -691,7 +691,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 55.14
+      "latency_ms": 61.56
     },
     {
       "id": 21,
@@ -727,7 +727,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 118.03
+      "latency_ms": 119.73
     },
     {
       "id": 22,
@@ -763,7 +763,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 138.84
+      "latency_ms": 128.18
     },
     {
       "id": 23,
@@ -799,7 +799,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 121.63
+      "latency_ms": 113.78
     },
     {
       "id": 24,
@@ -831,7 +831,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 62.36
+      "latency_ms": 56.97
     },
     {
       "id": 25,
@@ -863,7 +863,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 94.61
+      "latency_ms": 52.68
     },
     {
       "id": 26,
@@ -895,7 +895,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 84.41
+      "latency_ms": 82.66
     },
     {
       "id": 27,
@@ -931,7 +931,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 209.02
+      "latency_ms": 110.55
     },
     {
       "id": 28,
@@ -967,7 +967,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 170.71
+      "latency_ms": 95.82
     },
     {
       "id": 29,
@@ -999,7 +999,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 116.67
+      "latency_ms": 44.07
     },
     {
       "id": 30,
@@ -1035,7 +1035,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 162.26
+      "latency_ms": 108.54
     },
     {
       "id": 31,
@@ -1067,7 +1067,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 61.1
+      "latency_ms": 61.03
     },
     {
       "id": 32,
@@ -1099,7 +1099,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 41.27
+      "latency_ms": 42.44
     },
     {
       "id": 33,
@@ -1131,7 +1131,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 55.87
+      "latency_ms": 46.78
     },
     {
       "id": 34,
@@ -1163,7 +1163,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 50.56
+      "latency_ms": 49.91
     },
     {
       "id": 35,
@@ -1199,7 +1199,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 86.32
+      "latency_ms": 99.8
     },
     {
       "id": 36,
@@ -1235,7 +1235,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 94.03
+      "latency_ms": 95.61
     },
     {
       "id": 37,
@@ -1271,7 +1271,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 120.35
+      "latency_ms": 99.53
     },
     {
       "id": 38,
@@ -1303,7 +1303,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 54.56
+      "latency_ms": 42.32
     },
     {
       "id": 39,
@@ -1335,7 +1335,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 60.21
+      "latency_ms": 37.22
     },
     {
       "id": 40,
@@ -1367,7 +1367,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "estimated_list_price_usd": null,
-      "latency_ms": 61.03
+      "latency_ms": 51.65
     }
   ]
 }

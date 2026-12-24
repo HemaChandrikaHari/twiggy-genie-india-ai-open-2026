@@ -15,3 +15,10 @@ for(const mode of ['local','provider']){
   const {app,token,genie}=build(),r=await genie.chat(token,'vegetarian dinner without dairy and sesame under 350');assert.equal(r.state,'ask');assert.equal(app.cart(token).items.length,0);
  });
 }
+
+test('Common explicit misspelling in chat remains an actual allergen exclusion',async()=>{
+ const app=new Commerce(restaurants,dishes),token=app.createUser({city:'Mumbai',diet:'veg',allergens:[],budget:500});
+ const genie=new ProviderGenie(app,{decide:async()=>({action:'search',filters:{},quantity:1})});
+ const r=await genie.chat(token,'vegetarian dinner without diary and peanuts under 350');
+ assert.equal(r.state,'choose');assert.ok(r.options.length);assert.ok(r.options.every(d=>!d.allergens.some(a=>['dairy','peanut'].includes(a))));
+});

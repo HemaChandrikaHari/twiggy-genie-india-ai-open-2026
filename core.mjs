@@ -10,10 +10,13 @@ const err=(code)=>{throw Error(code)};
 const allergenAliases=new Map([
  ['peanut',['peanut']],['peanuts',['peanut']],['tree_nut',['tree_nut']],['tree_nuts',['tree_nut']],
  ['nut',['peanut','tree_nut']],['nuts',['peanut','tree_nut']],['dairy',['dairy']],['milk',['dairy']],
+ // Bounded, unambiguous spelling shortcuts. Unknown terms remain rejected.
+ ['diary',['dairy']],['diari',['dairy']],['dairi',['dairy']],['dariy',['dairy']],['peanutt',['peanut']],['peanutes',['peanut']],
  ['egg',['egg']],['eggs',['egg']],['gluten',['gluten']],['shellfish',['shellfish']],
  ['soy',['soy']],['soya',['soy']]
 ]);
 export const supportedAllergenInputs=Object.freeze([...allergenAliases.keys()]);
+export const supportedAllergenMappings=Object.freeze([...allergenAliases].map(([key,values])=>Object.freeze([key,Object.freeze([...values])])));
 export function canonicalAllergens(values,code){
  if(!Array.isArray(values)||values.length>32)err(code);
  const out=new Set();

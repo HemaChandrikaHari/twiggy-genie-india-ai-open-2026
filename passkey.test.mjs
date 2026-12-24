@@ -37,9 +37,18 @@ test('Synthetic authenticator supports exact HTTPS reviewer hostname',async()=>{
 });
 test('Signup validation rejects misspelled allergen without a challenge; limits still apply',async()=>{
  const {DB,sql}=fixture();
- const invalid={email:'typo@example.test',profile:{...profile,allergens:['diary']}};
+ const invalid={email:'typo@example.test',profile:{...profile,allergens:['sesamee']}};
  const r=await post(DB,'/api/passkey/register/start',invalid);assert.equal(r.status,400);assert.equal((await r.json()).error,'INVALID_PROFILE');
  assert.equal(sql.prepare('SELECT COUNT(*) n FROM passkey_challenge').get().n,0);
  for(let i=0;i<7;i++)assert.equal((await post(DB,'/api/passkey/register/start',invalid)).status,400);
  const blocked=await post(DB,'/api/passkey/register/start',invalid);assert.equal(blocked.status,429);assert.equal(blocked.headers.get('Retry-After'),'60');
+});
+
+test('Gmail-shaped address and common dairy misspelling work with exact HTTPS passkey auth',async()=>{
+ const {DB}=fixture(),email='example+synthetic@gmail.com',pk=authenticator();
+ const begin=await post(DB,'/api/passkey/register/start',{email,profile:{...profile,allergens:['Peanut','diary']}});
+ assert.equal(begin.status,200);const data=await begin.json();
+ const signed=await post(DB,'/api/passkey/register/finish',{challenge_id:data.challenge_id,response:pk.register(data.options)});
+ assert.equal(signed.status,200);const start=await post(DB,'/api/passkey/login/start',{email});const login=await start.json();
+ assert.equal((await post(DB,'/api/passkey/login/finish',{challenge_id:login.challenge_id,response:pk.assertion(login.options)})).status,200);
 });
