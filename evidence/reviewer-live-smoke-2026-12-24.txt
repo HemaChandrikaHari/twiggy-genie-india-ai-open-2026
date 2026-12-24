@@ -1,0 +1,6 @@
+PASS public page, real auth required, disabled password path
+PASS public synthetic cryptographic passkey signup, login, replay rejection (not device browser)
+SDK client A connected
+SDK client B connected
+PASS real SDK remote MCP 8 tools, two users isolated, preview, synthetic confirmed simulated order, track, replay rejection
+Public AI request: {"state":"choose","options":5,"events":["attempt","response"]}

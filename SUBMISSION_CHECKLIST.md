@@ -8,13 +8,13 @@
 
 ## Gates
 - [x] Actual December 24 build-window source snapshot recovered, hash verified; prior local-only Git history unavailable, transparently disclosed in BUILD_PROVENANCE.md.
-- [x] Production dependency audit and 68 automated local regression tests on security candidate.
+- [x] Production dependency audit (0 reported issues) and 69 local regression tests, including exact HTTPS synthetic passkey fixture.
 - [x] Actual local D1 and signed synthetic passkey verification, 8 tools.
 - [ ] Verify normal browser/device passkey sign-up, relogin and UI flow.
 - [x] Dec 24 full 25-intent live benchmark of audited runtime (20/25, 0 observed violations; exact source revision and failures in RELEASE_STATUS.md).
-- [ ] Review and approve public source and included challenge dataset.
-- [ ] Deploy reviewed public user-facing mode; verify free plan and access through Jan31.
-- [ ] Test public link from independent browser and real MCP client with fresh token.
+- [x] Owner approved public source and included challenge dataset; public repository published with actual recovered build provenance.
+- [x] Deployed reviewed public user-facing mode; verified Free plan and initial access. Maintain link through Jan31 (free-tier limits apply).
+- [x] Public page independently loaded and actual SDK MCP client tested with two separate synthetic users. Native device signup/sign-in still pending.
 - [ ] Personally submit repository, live URL and three-line summary before deadline.
 - [ ] Independently finish the one-attempt walkthrough after receiving the organizer's invitation.
 

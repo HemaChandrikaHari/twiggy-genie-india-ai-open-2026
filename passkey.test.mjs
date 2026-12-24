@@ -26,3 +26,12 @@ test('Real library verifies synthetic ECDSA WebAuthn registration and assertion,
  const malformed=auth.assertion(next.options,2);malformed.response.signature=enc(Buffer.alloc(64));assert.equal((await post(DB,'/api/passkey/login/finish',{challenge_id:next.challenge_id,response:malformed})).status,401);
  const row=sql.prepare('SELECT payload FROM owner_state WHERE account_email=?').get(email);assert.ok(row);const data=JSON.parse(row.payload);assert.equal(data.commerce.accounts[0][1].algorithm,'webauthn-es256');assert.ok(!row.payload.includes(token));assert.ok(!row.payload.includes('privateKey'));
 });
+test('Synthetic authenticator supports exact HTTPS reviewer hostname',async()=>{
+ const {DB}=fixture(),host='https://reviewer.example.test',email='reviewer-fixture@example.test',auth=authenticator(host);
+ const p=(path,body)=>passkey.fetch(new Request(host+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),{DB,AUTH_ORIGIN:host});
+ const reg=await (await p('/api/passkey/register/start',{email,profile})).json();
+ assert.equal(reg.options.rp.id,'reviewer.example.test');
+ assert.equal((await p('/api/passkey/register/finish',{challenge_id:reg.challenge_id,response:auth.register(reg.options)})).status,200);
+ const log=await (await p('/api/passkey/login/start',{email})).json();
+ assert.equal((await p('/api/passkey/login/finish',{challenge_id:log.challenge_id,response:auth.assertion(log.options)})).status,200)
+});

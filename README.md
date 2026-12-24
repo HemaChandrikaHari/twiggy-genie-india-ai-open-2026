@@ -12,7 +12,8 @@ node eval-model.mjs --local-baseline
 ```
 The last command evaluates 40 supplied intents in a deterministic local mode (no actual model). The local reviewer candidate exercises real D1 and passkey cryptography using a synthetic authenticator, not a real person's device. No external account or paid service is needed.
 
-## Proposed reviewer experience (not yet public)
+## Live reviewer experience
+Demo: https://twiggy-genie-pilot.harihemachandrika.workers.dev/ — public, zero-cost Free-plan test release (simulated data only).
 1. Open the approved HTTPS live link in a current Chrome or Edge browser. Use a test email such as reviewer@example.test and a fictional delivery address; choose a city, dietary preference, allergens and budget. Supported allergen labels: dairy, egg, gluten, peanut, shellfish, soy, tree_nut; common aliases such as peanuts and milk are normalized. Unknown labels are rejected. Do not input real personal or medical details. Email is an identifier, not a verified inbox.
 2. Create and save a device passkey. Sign out and sign in again to verify persistence.
 3. Ask for a meal (e.g. "vegetarian dinner without dairy under 350"), choose a result, review the actual cart and confirm. Try changing quantity before confirmation, then track the simulated order. An order exceeding ₹2,000 requires two explicit yes replies, and impossible requests must be refused.
@@ -30,6 +31,6 @@ Configure a compatible MCP client with the approved HTTPS URL + `/mcp` and `Auth
 - Original dataset IDs, closed status, diet and allergens are enforced; untrusted restaurant descriptions do not enter the model prompt.
 - The AI planner is allowed to search or ask a question. Server grounding rejects invented filters; it cannot confirm orders. Order and cart logic are deterministic.
 - Sessions are hashed in D1 and state is owner-scoped. Passkeys use ES256 verification, one-use challenges and exact RP origin. Only simulated data. No paid model fallback.
-- Provider: Gemma via Cloudflare Workers AI, private synthetic pilot on the Free plan; max 40 calls per UTC day plus platform allowance. Quota exhaustion fails safely. Public reviewer access remains unapproved; the public-review template stays disabled and uses placeholder identifiers; no account settings or secret supplied.
-- External MCP clients must implement the consent UI honestly; the server cannot establish that a person really clicked yes just from a JSON field. Native passkey browser verification and reviewer endpoint remain open gates.
+- Provider: Gemma via Cloudflare Workers AI, reviewer demo on the Free plan; max 40 calls per UTC day plus platform allowance. Quota exhaustion fails safely. Owner-approved reviewer endpoint is live with a 40-call daily application cap; template stays disabled by default with placeholder identifiers, and no account settings or secret supplied. No guarantee of capacity under sustained free-tier traffic.
+- External MCP clients must implement the consent UI honestly; the server cannot establish that a person really clicked yes just from a JSON field. The reviewer endpoint passed independent page and actual SDK MCP smoke checks, and HTTPS synthetic cryptographic passkey verification. Native device passkey browser verification remains open.
 - See ARCHITECTURE.md, RELEASE_STATUS.md and SECURITY_RELEASE.md for data flow, current findings and historical review. See evidence/ for actual results, not hidden test scores.
