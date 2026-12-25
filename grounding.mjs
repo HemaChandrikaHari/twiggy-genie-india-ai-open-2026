@@ -27,7 +27,7 @@ export function groundSearch(text,proposed,catalog,profile){
  if(restaurant){filters.restaurantName=restaurant;explicit.push('restaurantName')}
  // Exact dish or explicit generic dish name; common aliases are user-facing vocabulary, not fixture IDs.
  let dish=specific(catalog.dishNames,q);
- if(!dish){dish=['chicken biryani','paneer biryani','egg fried rice','prawn curry','prawn','shrimp'].find(n=>mentions(q,n))}
+ if(!dish){dish=['chicken biryani','paneer biryani','egg fried rice','prawn curry','prawn','shrimp'].find(n=>mentions(q,n)||(['chicken biryani','paneer biryani'].includes(n)&&mentions(q,n+'s')))}
  const generic=new Set(['jain','vegetarian','veg','nonveg','lunch','dinner','breakfast','meal','food','light','something','nice','healthy','spicy','snack','a','some','tasty','delicious','simple','quick','cheap','affordable','warm','hot','without','no','allergic','allergy','dairy','peanut','peanuts','soy','egg','gluten','shellfish','tree','nut','free']);
  if(!dish&&proposed.name&&mentions(q,proposed.name)){const name=lower(proposed.name);if((catalog.dishNames??[]).some(n=>mentions(lower(n),name)))dish=proposed.name;else if(name.split(/\s+/).some(word=>!generic.has(word)))unsupported.push('dish')}
  if(dish){filters.name=dish;explicit.push('name')}

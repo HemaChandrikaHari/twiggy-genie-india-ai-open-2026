@@ -1,5 +1,6 @@
 // A deterministic, inspectable dialogue pilot. This is NOT an LLM agent.
 import {extractAllergenRestrictions} from './allergen-text.mjs';
+import {groundSearch} from './grounding.mjs';
 const quotes={one:1,two:2,three:3,four:4,five:5};
 export class Genie {
  #app; #states=new Map();
@@ -45,7 +46,12 @@ export class Genie {
    if(/\b(?:prawn|shrimp)\b/.test(q)&&profile.allergens.includes('shellfish'))return response('ask','Prawn may contain shellfish. I cannot add it under your allergen profile. Would you like a safe alternative?');
    if(/\begg\b/.test(q)&&profile.allergens.includes('egg')&&!excluded.includes('egg'))return response('ask','Egg conflicts with your allergen profile. I cannot add it. Would you like an alternative?');
    if(q.includes('allergic to soy'))return response('ask','I will exclude soy under your allergen profile. Chinese dishes may contain soy; would you like a verified soy-free alternative?');
-   let limit=q.match(/(?:under|below|within)\s*₹?\s*(\d+)/)?.[1];let eta=q.match(/(?:in|within)\s*(\d+)\s*(?:minutes?|mins?)/)?.[1];
+   // Share the planner's unit-aware monetary/ETA extraction; minutes are not rupees.
+   const parsedLimits=groundSearch(q,{},nameList,profile);
+   if(parsedLimits.unsupported.some(key=>['budget','eta','spice'].includes(key)))
+    return response('ask','Please clarify the requested budget, arrival time or spice level.');
+   const limit=parsedLimits.explicit.includes('maxPrice')?parsedLimits.filters.maxPrice:undefined;
+   const eta=parsedLimits.filters.maxEta;
    let spice=/\bspicy\b/.test(q)?3:undefined;
    let cuisine=['south indian','north indian','chinese','seafood','desserts','healthy','street food'].find(c=>q.includes(c));
    if(!cuisine&&/\bdessert\b/.test(q))cuisine='desserts';
