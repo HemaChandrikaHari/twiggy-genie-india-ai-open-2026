@@ -1,5 +1,5 @@
 # Twiggy Genie
-**Dec25 QA candidate branch, not deployed:** see [FINAL_QA_2026-12-25.md](FINAL_QA_2026-12-25.md) for changes, honest eval counts, and live release distinction.
+**Dec25 QA release:** see [FINAL_QA_2026-12-25.md](FINAL_QA_2026-12-25.md) for changes, honest eval counts, and hosted verification.
 An AI-assisted, simulated food-ordering application for India AI Open Round 2 (AI Engineer · Build). No payments, no real restaurant orders. This is a contest review candidate, not a submitted entry. See BUILD_PROVENANCE.md for the recovery of the actual build-window snapshot.
 
 ## Run and verify locally
